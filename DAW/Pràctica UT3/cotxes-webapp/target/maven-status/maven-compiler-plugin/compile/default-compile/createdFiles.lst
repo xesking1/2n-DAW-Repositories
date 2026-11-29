@@ -1,0 +1,6 @@
+com\example\cotxes\dao\VehicleDAO.class
+com\example\cotxes\util\DBUtil.class
+com\example\cotxes\model\Model.class
+com\example\cotxes\servlet\VehicleServlet.class
+com\example\cotxes\dao\ModelDAO.class
+com\example\cotxes\model\Vehicle.class

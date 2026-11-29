@@ -43,6 +43,9 @@
                         <%= v.getMarca() %> <span class="text-muted">·</span> <%= v.getModel() %>
                     </h5>
                     <p class="card-text mb-1">
+                        <strong>VIN:</strong> <%= v.getVin() != null ? v.getVin() : "-" %>
+                    </p>
+                    <p class="card-text mb-1">
                         <strong>Any:</strong> <%= v.getAnyFabricacio() %>
                     </p>
                     <p class="card-text mb-1">
