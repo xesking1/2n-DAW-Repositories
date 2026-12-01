@@ -1,0 +1,35 @@
+services:
+
+  db:
+    image: mariadb:11.4
+    container_name: cotxes-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: cotxes
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Volum persistent: les dades sobreviuen si s'esborra el contenidor
+      - dades_mariadb:/var/lib/mysql
+      # Script inicial: només s'executa la primera vegada (volum buit)
+      - ./sql/cotxes_final.sql:/docker-entrypoint-initdb.d/01-cotxes.sql:ro
+
+  app:
+    build: .
+    image: cotxes-webapp:local
+    container_name: cotxes-app
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db            # nom del servei, no localhost
+      DB_PORT: "3306"
+      DB_NAME: cotxes
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8085:8080"          # port extern 8085 -> port intern 8080
+
+volumes:
+  dades_mariadb:
