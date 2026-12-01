@@ -13,7 +13,7 @@ services:
       # Volum persistent: les dades sobreviuen si s'esborra el contenidor
       - dades_mariadb:/var/lib/mysql
       # Script inicial: només s'executa la primera vegada (volum buit)
-      - ./sql/cotxes_final.sql:/docker-entrypoint-initdb.d/01-cotxes.sql:ro
+      - ./sql/cotxes.sql:/docker-entrypoint-initdb.d/cotxes.sql:ro
 
   app:
     build: .
