@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  Task 2.6 · Bootstrap CSS framework — Entregable 1 (pàgina d'exemple W3Schools)
+  [C-02] Plantilla base: https://www.w3schools.com/bootstrap5/tryit.asp?filename=trybs_template1
+         Es manté l'estructura original: capçalera (p-5) + navbar + container/row amb
+         columna lateral (col-sm-4) i columna principal (col-sm-8) + footer.
+  Els comentaris [C-xx] indiquen cada canvi; vegeu la taula del document "Registre de canvis".
+-->
+<html lang="ca">
+<head>
+  <!-- [C-03] Títol de la pestanya adaptat al tema (The Beatles) -->
+  <title>The Beatles · Tribut amb Bootstrap 5</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- [C-01] Bootstrap 5.3 enllaçat via CDN (jsDelivr): CSS + JS bundle (inclou Popper, necessari per accordion/carousel) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+  /* [C-02] Classe original de la plantilla (ja no s'usa per a "Fake Image": ara hi ha fotos reals, vegeu [C-09]) */
+  .fakeimg {
+    height: 200px;
+    background: #aaa;
+  }
+  /* [C-07] Alçada fixa de les fotos del carousel perquè no salti en canviar de diapositiva */
+  .carousel-item img {
+    height: 420px;
+    object-fit: cover;
+  }
+  .carousel-caption {
+    background: rgba(0, 0, 0, .55);
+    border-radius: .5rem;
+  }
+  </style>
+</head>
+<body>
+
+<!-- [C-03] Capçalera (jumbotron) adaptada: abans "My First Bootstrap 5 Page" -->
+<div class="p-5 bg-dark text-white text-center">
+  <h1>The Beatles</h1>
+  <p>John, Paul, George i Ringo · Liverpool, 1960–1970</p>
+</div>
+
+<!-- [C-03] Navbar adaptada: enllaços a les seccions de la pàgina -->
+<nav class="navbar navbar-expand-sm bg-danger navbar-dark">
+  <div class="container-fluid">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link active" href="#">Inici</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#historia">Història</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#discografia">Discografia</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#galeria">Galeria</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row">
+
+    <!-- [C-04] Columna lateral adaptada: abans "About Me" + "Fake Image" -->
+    <div class="col-sm-4">
+      <h2>El grup</h2>
+      <h5>Foto del grup (1964):</h5>
+      <!-- [C-09] Imatge local (img/) en lloc del div .fakeimg -->
+      <img src="img/beatles-1964.jpg" class="img-fluid rounded mb-3" alt="Els quatre Beatles l'any 1964">
+      <p>The Beatles van ser un grup de rock britànic format a Liverpool el 1960. Són considerats la banda més influent de la història de la música popular.</p>
+      <h3 class="mt-4">Els membres</h3>
+      <p>La formació clàssica del grup:</p>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">John Lennon</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Paul McCartney</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">George Harrison</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Ringo Starr</a>
+        </li>
+      </ul>
+      <hr class="d-sm-none">
+    </div>
+
+    <div class="col-sm-8">
+
+      <!-- [C-05] Primera secció adaptada: abans "TITLE HEADING / Title description, Dec 7, 2020" -->
+      <h2 id="historia">Dels inicis al Cavern Club</h2>
+      <h5>Liverpool, 9 de febrer de 1961</h5>
+      <!-- [C-09] Imatge local (img/) en lloc del div .fakeimg -->
+      <img src="img/cavern-club.jpg" class="img-fluid rounded mb-3" alt="Entrada del Cavern Club a Mathew Street, Liverpool">
+      <p>El Cavern Club de Liverpool va ser l'escenari on els Beatles van fer prop de 300 actuacions entre 1961 i 1963.</p>
+      <p>Allà els va descobrir Brian Epstein, que es va convertir en el seu mànager i els va aconseguir un contracte amb EMI. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+      <!-- [C-06] INICI ACCORDION — substitueix la 2a secció de la plantilla
+           (h2.mt-5 "TITLE HEADING" + h5 "Title description, Sep 2, 2020" + div.fakeimg + 2 paràgrafs).
+           Component: https://getbootstrap.com/docs/5.3/components/accordion/ -->
+      <h2 class="mt-5" id="discografia">Discografia destacada</h2>
+      <h5>Tres àlbums clau, un per cada etapa del grup</h5>
+      <div class="accordion" id="accordionDiscos">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#disc1" aria-expanded="true" aria-controls="disc1">
+              Please Please Me (1963)
+            </button>
+          </h2>
+          <div id="disc1" class="accordion-collapse collapse show" data-bs-parent="#accordionDiscos">
+            <div class="accordion-body">
+              <strong>El primer àlbum.</strong> Enregistrat gairebé tot en un sol dia als estudis Abbey Road. Inclou <em>Twist and Shout</em> i <em>I Saw Her Standing There</em>.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#disc2" aria-expanded="false" aria-controls="disc2">
+              Sgt. Pepper's Lonely Hearts Club Band (1967)
+            </button>
+          </h2>
+          <div id="disc2" class="accordion-collapse collapse" data-bs-parent="#accordionDiscos">
+            <div class="accordion-body">
+              <strong>L'etapa psicodèlica.</strong> Un dels primers àlbums conceptuals del rock, amb cançons com <em>Lucy in the Sky with Diamonds</em> i <em>A Day in the Life</em>.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#disc3" aria-expanded="false" aria-controls="disc3">
+              Abbey Road (1969)
+            </button>
+          </h2>
+          <div id="disc3" class="accordion-collapse collapse" data-bs-parent="#accordionDiscos">
+            <div class="accordion-body">
+              <strong>L'últim enregistrament.</strong> La portada del pas de zebra és una de les més famoses de la història. Inclou <em>Come Together</em>, <em>Something</em> i <em>Here Comes the Sun</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- [C-06] FI ACCORDION -->
+
+      <!-- [C-07] INICI CAROUSEL de 3 fotografies, just a sota de l'accordion.
+           Component: https://getbootstrap.com/docs/5.3/components/carousel/ -->
+      <h2 class="mt-5" id="galeria">Galeria</h2>
+      <div id="carouselBeatles" class="carousel slide mb-4" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselBeatles" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
+          <button type="button" data-bs-target="#carouselBeatles" data-bs-slide-to="1" aria-label="Foto 2"></button>
+          <button type="button" data-bs-target="#carouselBeatles" data-bs-slide-to="2" aria-label="Foto 3"></button>
+        </div>
+        <div class="carousel-inner rounded">
+          <div class="carousel-item active">
+            <!-- [C-09] Imatges locals del carousel (img/) -->
+            <img src="img/carousel-jfk.jpg" class="d-block w-100" alt="Els Beatles arribant a l'aeroport JFK de Nova York">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Arribada a Nova York (1964)</h5>
+              <p>Comença la "Beatlemania" als Estats Units.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/carousel-nyc.jpg" class="d-block w-100" alt="Els membres dels Beatles a Nova York el 1964">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Gira americana</h5>
+              <p>The Ed Sullivan Show: 73 milions d'espectadors.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/carousel-abbey-road.jpg" class="d-block w-100" alt="Pas de zebra d'Abbey Road, Londres">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Abbey Road, Londres</h5>
+              <p>El pas de zebra més famós del món.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselBeatles" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselBeatles" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Següent</span>
+        </button>
+      </div>
+      <!-- [C-07] FI CAROUSEL -->
+
+    </div>
+  </div>
+</div>
+
+<!-- [C-08] Footer adaptat: abans "Footer" -->
+<div class="mt-5 p-4 bg-dark text-white text-center">
+  <p class="mb-1">Tribut a The Beatles · Task 2.6 Bootstrap · DIW 2n DAW</p>
+  <p class="mb-0 small">Fotografies: Wikimedia Commons</p>
+</div>
+
+</body>
+</html>
